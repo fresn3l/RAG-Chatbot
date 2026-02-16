@@ -16,10 +16,10 @@ Prioritized checklist for building the RAG-based domain-knowledge chatbot. Tick 
 
 ## Phase 2: Document Ingestion
 
-- [ ] **2.1** Implement PDF loading (single file + directory) using `PyPDFLoader` or `DirectoryLoader`.
-- [ ] **2.2** Add chunking with `RecursiveCharacterTextSplitter` (e.g. 1000 chars, 200 overlap).
-- [ ] **2.3** (Optional) Add metadata (e.g. source path, page number) to chunks for citations.
-- [ ] **2.4** Write a small `scripts/run_ingest.py` that loads PDFs from `data/pdfs/`, chunks, and passes to the next phase.
+- [x] **2.1** Implement PDF loading (single file + directory) using `PyPDFLoader` or `DirectoryLoader`.
+- [x] **2.2** Add chunking with `RecursiveCharacterTextSplitter` (e.g. 1000 chars, 200 overlap).
+- [x] **2.3** (Optional) Add metadata (e.g. source path, page number) to chunks for citations.
+- [x] **2.4** Write a small `scripts/run_ingest.py` that loads PDFs from `data/pdfs/`, chunks, and passes to the next phase.
 
 ---
 

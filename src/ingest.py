@@ -43,7 +43,6 @@ def load_pdfs(path: Union[str, Path]) -> List[Document]:
         str(path),
         glob="**/*.pdf",
         loader_cls=PyPDFLoader,
-        show_progress=True,
     )
     return loader.load()
 
