@@ -1,0 +1,30 @@
+# RAG Chatbot — Core dependencies
+# Install: pip install -r requirements.txt
+
+# LangChain
+langchain>=0.1.0
+langchain-community>=0.0.20
+
+# Embeddings & vector store
+sentence-transformers>=2.2.0
+faiss-cpu>=1.7.4
+
+# Document loading
+pypdf>=3.0.0
+
+# Environment
+python-dotenv>=1.0.0
+
+# Optional: Pinecone (uncomment when you add cloud vector store)
+# pinecone-client>=3.0.0
+
+# Optional: Hugging Face Hub LLM (uncomment if using API-based models)
+# huggingface_hub>=0.20.0
+
+# Optional: Local Hugging Face pipeline (uncomment for local LLM)
+# transformers>=4.35.0
+# accelerate>=0.25.0
+# torch>=2.0.0
+
+# Optional: Richer PDF parsing (tables, complex layouts)
+# unstructured[pdf]>=0.10.0
