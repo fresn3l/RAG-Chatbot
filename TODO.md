@@ -2,6 +2,8 @@
 
 Prioritized checklist for building the RAG-based domain-knowledge chatbot. Tick items as you complete them.
 
+**Status:** Phases 1–4 done (foundation, ingestion, FAISS, RAG chat). Remaining: Phase 5 (Pinecone, optional) and Phase 6 (polish & docs).
+
 ---
 
 ## Phase 1: Foundation
@@ -45,29 +47,37 @@ Prioritized checklist for building the RAG-based domain-knowledge chatbot. Tick 
 
 ## Phase 5: Pinecone (Optional / Production)
 
-- [ ] **5.1** Sign up for Pinecone and create an index (dimension = embedding size, metric = cosine).
-- [ ] **5.2** Add Pinecone credentials to `.env`.
-- [ ] **5.3** Implement a vector store factory or switch in `src/vector_store.py`: FAISS vs Pinecone.
-- [ ] **5.4** Run ingestion to populate Pinecone index.
-- [ ] **5.5** Update `run_chat.py` to use configurable vector store (FAISS or Pinecone).
+- [ ] **5.1** Sign up for Pinecone; create an index (dimension = 384 for all-MiniLM-L6-v2, metric = cosine).
+- [ ] **5.2** Add `pinecone-client` to requirements; ensure PINECONE_* in `.env.example` are documented.
+- [ ] **5.3** In `src/vector_store.py`: add `build_and_save_pinecone(documents, ...)` and `load_pinecone()`; add factory `get_vector_store(backend="faiss"|"pinecone")` or use env `RAG_VECTOR_BACKEND`.
+- [ ] **5.4** In `scripts/run_ingest.py`: when backend is Pinecone, call build/save for Pinecone instead of (or in addition to) FAISS.
+- [ ] **5.5** In `scripts/run_chat.py` and `src/chain.py` (retriever): load vector store from configurable backend (FAISS or Pinecone).
 
 ---
 
 ## Phase 6: Polish & Documentation
 
-- [ ] **6.1** Add a short README: project goal, setup, how to run ingest and chat.
-- [ ] **6.2** Document required env vars and where to put PDFs.
-- [ ] **6.3** (Optional) Add a simple FastAPI or Streamlit UI for the chatbot.
-- [ ] **6.4** (Optional) Add minimal tests (e.g. load one PDF, chunk, embed, one retrieval + chain run).
+- [x] **6.1** README: ensure project goal, setup (venv, pip install, .env), and “run ingest → run chat” are clear; link to IMPLEMENTATION_GUIDE and TODO.
+- [x] **6.2** Document all env vars (RAG_*, PINECONE_*, HUGGINGFACEHUB_*) in README or a short ENV.md; state where to put PDFs (`data/pdfs/`).
+- [ ] **6.3** (Optional) Add a simple web UI: Streamlit (single script) or FastAPI + minimal HTML form for “ask a question” and display answer + sources.
+- [ ] **6.4** (Optional) Add minimal tests: pytest for `ingest()` (one PDF → chunks), `load_faiss` + one `similarity_search`, and one `chain.invoke` (mock or small model).
 
 ---
 
-## Quick Reference: Suggested Order
+## Final Phases: Implementation Plan
 
-1. Do **Phase 1** and **Phase 2** so you have chunks from PDFs.
-2. Do **Phase 3** to get FAISS and persistence.
-3. Do **Phase 4** to get end-to-end Q&A.
-4. Add **Phase 5** when you need cloud scale or multi-user.
-5. Use **Phase 6** to onboard others and harden the project.
+| Priority | Phase   | Goal | When to do it |
+|----------|---------|------|----------------|
+| **1**    | **6.1–6.2** | README + env/docs so others can run the project | Do first so repo is self-explanatory. |
+| **2**    | **6.3** | Streamlit or FastAPI UI | When you want a browser interface instead of CLI. |
+| **3**    | **6.4** | Minimal tests | When you want CI or safe refactors. |
+| **4**    | **Phase 5** | Pinecone backend | When you need cloud scale, multi-user, or no local FAISS file. |
+
+**Suggested order for “finals”:**
+
+1. **Polish docs (6.1, 6.2)** — README and env/docs.
+2. **Optional UI (6.3)** — Streamlit is fastest; FastAPI if you prefer REST.
+3. **Optional tests (6.4)** — At least one test for ingest and one for RAG chain.
+4. **Optional Pinecone (Phase 5)** — Only if you need a cloud vector DB.
 
 Use **IMPLEMENTATION_GUIDE.md** for code-level details and **ARCHITECTURE.md** for high-level design.
