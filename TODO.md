@@ -35,11 +35,11 @@ Prioritized checklist for building the RAG-based domain-knowledge chatbot. Tick 
 
 ## Phase 4: Retrieval & RAG Chain
 
-- [ ] **4.1** Create a retriever from the FAISS vector store (`as_retriever`, `k=4` or similar).
-- [ ] **4.2** Choose LLM: Hugging Face Hub (e.g. `google/flan-t5-large`) or local pipeline (e.g. `HuggingFacePipeline` with `flan-t5-base`).
-- [ ] **4.3** Build a RAG chain (e.g. `RetrievalQA`) with a prompt that instructs the model to use only the provided context.
-- [ ] **4.4** Implement `scripts/run_chat.py`: load FAISS + retriever + chain, then loop on user input and print answer + optional source docs.
-- [ ] **4.5** Test with several queries and verify answers are grounded in your PDFs.
+- [x] **4.1** Create a retriever from the FAISS vector store (`as_retriever`, `k=4` or similar).
+- [x] **4.2** Choose LLM: Hugging Face Hub (e.g. `google/flan-t5-large`) or local pipeline (e.g. `HuggingFacePipeline` with `flan-t5-base`).
+- [x] **4.3** Build a RAG chain (e.g. `RetrievalQA`) with a prompt that instructs the model to use only the provided context.
+- [x] **4.4** Implement `scripts/run_chat.py`: load FAISS + retriever + chain, then loop on user input and print answer + optional source docs.
+- [x] **4.5** Test with several queries and verify answers are grounded in your PDFs.
 
 ---
 
