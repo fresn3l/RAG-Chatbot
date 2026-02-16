@@ -25,11 +25,11 @@ Prioritized checklist for building the RAG-based domain-knowledge chatbot. Tick 
 
 ## Phase 3: Embeddings & Vector Store (FAISS)
 
-- [ ] **3.1** Create a config module (e.g. `src/config.py`) for embedding model name, paths, and env vars.
-- [ ] **3.2** Instantiate Hugging Face embeddings (e.g. `sentence-transformers/all-MiniLM-L6-v2`).
-- [ ] **3.3** Build FAISS index from chunks and save to `vector_store_faiss/`.
-- [ ] **3.4** Add logic to load existing FAISS index from disk (so you don’t re-embed every run).
-- [ ] **3.5** Integrate ingestion script end-to-end: load PDFs → chunk → embed → save FAISS.
+- [x] **3.1** Create a config module (e.g. `src/config.py`) for embedding model name, paths, and env vars.
+- [x] **3.2** Instantiate Hugging Face embeddings (e.g. `sentence-transformers/all-MiniLM-L6-v2`).
+- [x] **3.3** Build FAISS index from chunks and save to `vector_store_faiss/`.
+- [x] **3.4** Add logic to load existing FAISS index from disk (so you don’t re-embed every run).
+- [x] **3.5** Integrate ingestion script end-to-end: load PDFs → chunk → embed → save FAISS.
 
 ---
 
