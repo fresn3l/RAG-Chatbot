@@ -6,11 +6,11 @@ Prioritized checklist for building the RAG-based domain-knowledge chatbot. Tick 
 
 ## Phase 1: Foundation
 
-- [ ] **1.1** Set up Python virtual environment (e.g. `python -m venv .venv`).
-- [ ] **1.2** Create `requirements.txt` with: `langchain`, `langchain-community`, `sentence-transformers`, `faiss-cpu`, `pypdf`, `python-dotenv` (and optionally `pinecone-client`, `unstructured`).
-- [ ] **1.3** Create `.env.example` with placeholders: `HUGGINGFACEHUB_API_TOKEN`, `PINECONE_API_KEY`, `PINECONE_ENVIRONMENT`, `PINECONE_INDEX`.
-- [ ] **1.4** Add `.env` and `vector_store_faiss/` to `.gitignore`.
-- [ ] **1.5** Create `data/pdfs/` and add at least one sample PDF for testing.
+- [x] **1.1** Set up Python virtual environment (e.g. `python -m venv .venv`).
+- [x] **1.2** Create `requirements.txt` with: `langchain`, `langchain-community`, `sentence-transformers`, `faiss-cpu`, `pypdf`, `python-dotenv` (and optionally `pinecone-client`, `unstructured`).
+- [x] **1.3** Create `.env.example` with placeholders: `HUGGINGFACEHUB_API_TOKEN`, `PINECONE_API_KEY`, `PINECONE_ENVIRONMENT`, `PINECONE_INDEX`.
+- [x] **1.4** Add `.env` and `vector_store_faiss/` to `.gitignore`.
+- [x] **1.5** Create `data/pdfs/` and add at least one sample PDF for testing.
 
 ---
 

@@ -4,6 +4,7 @@
 # LangChain
 langchain>=0.1.0
 langchain-community>=0.0.20
+langchain-text-splitters>=0.0.1
 
 # Embeddings & vector store
 sentence-transformers>=2.2.0
@@ -28,3 +29,6 @@ python-dotenv>=1.0.0
 
 # Optional: Richer PDF parsing (tables, complex layouts)
 # unstructured[pdf]>=0.10.0
+
+# Optional: Generate sample PDF for testing (scripts/create_sample_pdf.py)
+# fpdf2>=2.7.0
